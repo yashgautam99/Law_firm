@@ -58,7 +58,7 @@ export default function Booking() {
       message: form.message,
     }
 
-    emailjs.send('service_p4c9wm9', 'template_mh2tpdj', data, '7TVoNM_-YpjVE7f16')
+    emailjs.send('service_p4c9wm9', 'template_132vzrr', data, '4lFNGLUtfOQiT5NNn')
       .then(() => {
         setSending(false)
         setStep('success')

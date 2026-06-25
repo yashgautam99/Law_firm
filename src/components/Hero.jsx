@@ -123,7 +123,7 @@ export default function Hero() {
                 </div>
                 <div>
                   <p className="text-[13px] font-semibold text-[--color-ice]">Trusted Legal Expertise</p>
-                  <p className="text-[11px] text-[--color-muted]">Since 2010 · Ghaziabad, UP</p>
+                  <p className="text-[11px] text-[--color-muted]">Ghaziabad, UP</p>
                 </div>
                 <div className="ml-auto flex items-center gap-1">
                   {[1,2,3,4,5].map(i => (

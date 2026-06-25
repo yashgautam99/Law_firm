@@ -5,7 +5,7 @@ import { FaGraduationCap, FaScaleBalanced } from 'react-icons/fa6'
 const advocates = [
   {
     name: 'Advocate Bhumika Batra',
-    role: 'Senior Advocate',
+    role: 'Advocate',
     initials: 'BB',
     description:
       'Highly qualified legal professional with advanced expertise in criminal law. Brings deep academic knowledge and practical courtroom experience to every case, ensuring thorough preparation and vigorous representation.',
