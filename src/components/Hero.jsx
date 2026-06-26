@@ -1,169 +1,72 @@
 import { motion } from 'framer-motion'
-import {
-  FiArrowRight, FiPhoneCall, FiShield, FiLock, FiZap, FiBookOpen,
-  FiStar
-} from 'react-icons/fi'
+import { FiArrowRight, FiPhoneCall } from 'react-icons/fi'
+import Magnetic from './Magnetic'
+import SplitText from './SplitText'
 
-const badges = [
-  { icon: FiShield,   label: 'Ethical Practice' },
-  { icon: FiLock,     label: 'Confidential' },
-  { icon: FiZap,      label: '24hr Response' },
-  { icon: FiBookOpen, label: 'Expert Knowledge' },
-]
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[--color-void]"
-    >
-      {/* ── Atmospheric background ── */}
-      <div className="absolute inset-0">
-        {/* Main radial glow */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(249,93,155,0.055) 0%, transparent 65%)' }} />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(249,93,155,0.03) 0%, transparent 65%)' }} />
-        {/* Dot grid */}
-        <div className="absolute inset-0 bg-dot-pattern opacity-40" />
-        {/* Horizontal lines */}
-        <div className="absolute inset-0 bg-line-pattern opacity-60" />
-        {/* Bottom fade */}
-        <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-[--color-void] to-transparent" />
-      </div>
+    <section id="home" className="relative min-h-screen flex flex-col bg-[--color-bg] overflow-hidden">
+      <div className="absolute inset-0 bg-fluid" />
 
-      {/* ── Floating orbs ── */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 opacity-[0.04] animate-spin-slow pointer-events-none">
-        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="200" cy="200" r="180" stroke="url(#grad1)" strokeWidth="1" strokeDasharray="8 12" />
-          <circle cx="200" cy="200" r="140" stroke="url(#grad1)" strokeWidth="0.5" strokeDasharray="4 8" />
-          <defs>
-            <linearGradient id="grad1" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#f95d9b" />
-              <stop offset="1" stopColor="#fc9dc5" stopOpacity="0" />
-            </linearGradient>
-          </defs>
+      {/* Floating decorative orbs */}
+      <div className="absolute top-[15%] right-[10%] w-80 h-80 rounded-full animate-float-slow pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(201,169,110,0.03), transparent 60%)' }} />
+      <div className="absolute bottom-[25%] left-[5%] w-96 h-96 rounded-full animate-float-delayed pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(45,212,191,0.02), transparent 60%)' }} />
+      <div className="absolute top-[35%] left-[38%] w-56 h-56 animate-spin-slower pointer-events-none opacity-[0.02]">
+        <svg viewBox="0 0 400 400" fill="none" width="100%" height="100%">
+          <circle cx="200" cy="200" r="180" stroke="#c9a96e" strokeWidth="0.5" />
+          <circle cx="200" cy="200" r="140" stroke="#2dd4bf" strokeWidth="0.3" strokeDasharray="4 8" />
+          <circle cx="200" cy="200" r="100" stroke="#a78bfa" strokeWidth="0.2" />
+        </svg>
+      </div>
+      <div className="absolute top-[65%] right-[15%] w-36 h-36 animate-float pointer-events-none opacity-[0.015]">
+        <svg viewBox="0 0 100 100" fill="none" width="100%" height="100%">
+          <rect x="10" y="10" width="80" height="80" rx="8" stroke="#fbbf24" strokeWidth="1" />
+          <rect x="20" y="20" width="60" height="60" rx="4" stroke="#fb7185" strokeWidth="0.5" />
         </svg>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-20 lg:pt-40 lg:pb-28">
-        <div className="grid lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_480px] gap-12 xl:gap-20 items-center">
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[--color-bg] to-transparent pointer-events-none" />
 
-          {/* ── LEFT COLUMN ── */}
-          <div>
-            {/* Label */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-4 mb-7"
-            >
-              <div className="section-label">Chamber of Advocacy</div>
-              <div className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-[--color-gold]/40 to-transparent" />
+      <div className="flex-1 flex items-center justify-center">
+        <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-4xl text-center sm:text-left">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="flex items-center justify-center sm:justify-start gap-3 sm:gap-4 mb-6 sm:mb-6">
+              <span className="section-number !text-[11px] sm:!text-[10px] lg:!text-[12px]">EST. 2010</span>
+              <div className="gold-line" />
+              <span className="text-[12px] sm:text-[11px] lg:text-[12px] text-[--color-text-dim] font-alt tracking-wider">Chamber of Advocacy</span>
             </motion.div>
 
-            {/* Heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="mb-8"
-            >
-              <span className="block text-[14px] font-body font-medium tracking-[0.25em] text-[--color-muted] uppercase mb-3">
-                Excellence · Integrity · Justice
-              </span>
-              <h1 className="font-display leading-[1.08] tracking-tight">
-                <span className="block text-[48px] sm:text-[64px] lg:text-[76px] font-black text-[--color-white]">
-                  ManYog
-                </span>
-                <span className="block text-[48px] sm:text-[64px] lg:text-[76px] font-black text-gold-gradient -mt-2">
-                  Legal Avenue
-                </span>
-              </h1>
-              <p className="mt-5 text-[--color-steel] font-body text-[15px] lg:text-[17px] leading-[1.75] max-w-[560px]">
-                A modern, client-focused legal practice delivering strategic, ethical and results-driven advocacy across a comprehensive range of legal disciplines in India.
-              </p>
-            </motion.div>
+            <h1 className="huge-text text-[--color-text]">
+              Justice is Our Foundation
+            </h1>
 
-            {/* CTA Buttons */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="mt-5 sm:mt-6 text-[16px] sm:text-[15px] lg:text-[17px] text-[--color-text-muted] leading-[1.7] sm:leading-[1.8] max-w-[480px] mx-auto sm:mx-0"
+            >
+              The ManYog Legal Avenue — strategic, ethical advocacy across criminal, family, constitutional, and civil law.
+            </motion.p>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap items-center gap-4 mb-12"
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 mt-7 sm:mt-8"
             >
-              <a href="#booking" className="btn-gold group">
-                Schedule Consultation
-                <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              <a href="#connect" className="btn-primary group text-[14px] sm:text-[13px] lg:text-[14px] !py-4 sm:!py-4 !px-7 sm:!px-9">
+                Book Consultation <FiArrowRight className="transition-transform group-hover:translate-x-1 text-sm sm:text-base" />
               </a>
-              <a href="tel:+919205273065" className="btn-outline group">
-                <FiPhoneCall className="text-[--color-gold]" />
-                Call Now
+              <a href="tel:+919205273065" className="btn-outline group text-[14px] sm:text-[13px] lg:text-[14px] !py-4 sm:!py-4 !px-7 sm:!px-8">
+                <FiPhoneCall className="text-[--color-accent] text-sm" /> Call Now
               </a>
             </motion.div>
-
           </div>
-
-          {/* ── RIGHT COLUMN ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="hidden lg:flex flex-col gap-4"
-          >
-            {/* Main card */}
-            <div className="glass-card rounded-3xl p-7 relative overflow-hidden">
-              {/* Corner accent */}
-              <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full"
-                style={{ background: 'radial-gradient(circle at top right, rgba(249,93,155,0.08), transparent 70%)' }} />
-
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[--color-gold]/15 border border-[--color-gold]/20 flex items-center justify-center">
-                  <FiStar className="text-[--color-gold] text-lg" />
-                </div>
-                <div>
-                  <p className="text-[13px] font-semibold text-[--color-ice]">Trusted Legal Expertise</p>
-                  <p className="text-[11px] text-[--color-muted]">Ghaziabad, UP</p>
-                </div>
-                <div className="ml-auto flex items-center gap-1">
-                  {[1,2,3,4,5].map(i => (
-                    <FiStar key={i} className="text-[--color-gold] text-xs fill-current" />
-                  ))}
-                </div>
-              </div>
-
-              <p className="text-[--color-steel] text-sm leading-relaxed mb-6 font-serif italic">
-                "At ManYog Legal Avenue, we believe every individual deserves equal access to justice — handled with precision, empathy, and unwavering integrity."
-              </p>
-
-              <div className="grid grid-cols-2 gap-3">
-                {badges.map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex items-center gap-2.5 p-3 rounded-xl bg-[#f95d9b]/[0.03] border border-[#f95d9b]/[0.08] hover:border-[--color-gold]/20 transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-[--color-gold]/10 flex items-center justify-center shrink-0">
-                      <Icon className="text-[--color-gold] text-xs" />
-                    </div>
-                    <span className="text-[12px] font-medium text-[--color-silver]">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
         </div>
-
-        {/* ── Scroll indicator ── */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-[10px] uppercase tracking-[0.25em] text-[--color-muted]">Scroll</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-[--color-gold]/40 to-transparent" />
-        </motion.div>
       </div>
+
     </section>
   )
 }

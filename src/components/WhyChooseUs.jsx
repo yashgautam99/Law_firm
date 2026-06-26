@@ -1,72 +1,50 @@
 import { motion } from 'framer-motion'
 import { FiUsers, FiShield, FiBookOpen, FiEye, FiTarget, FiLock, FiZap, FiAward } from 'react-icons/fi'
+import TiltCard from './TiltCard'
+
 
 const reasons = [
-  { title: 'Client-Focused',  desc: 'Every strategy is built around your unique needs and circumstances.',          icon: FiUsers },
-  { title: 'Ethical Practice',desc: 'Upholding the highest standards of professional ethics in every matter.',     icon: FiShield },
-  { title: 'Deep Research',   desc: 'Thorough research and analysis form the backbone of every legal strategy.',    icon: FiBookOpen },
-  { title: 'Transparent',     desc: 'Regular updates keep you fully informed about your case at every stage.',     icon: FiEye },
-  { title: 'Strategic',       desc: 'We build proactive, forward-thinking strategies for optimal outcomes.',        icon: FiTarget },
-  { title: 'Confidential',    desc: 'Your information is protected under the strictest privacy standards.',        icon: FiLock },
-  { title: 'Responsive',      desc: 'We acknowledge all client needs and inquiries within 24 hours.',              icon: FiZap },
-  { title: 'Dedicated',       desc: 'Vigilant and unwavering advocacy in courtrooms and across negotiations.',     icon: FiAward },
+  { title: 'Client-Focused', desc: 'Every strategy built around your unique needs.', icon: FiUsers },
+  { title: 'Ethical Practice', desc: 'Highest standards of professional ethics.', icon: FiShield },
+  { title: 'Deep Research', desc: 'Thorough research backs every strategy.', icon: FiBookOpen },
+  { title: 'Transparent', desc: 'Regular updates keep you fully informed.', icon: FiEye },
+  { title: 'Strategic', desc: 'Proactive, forward-thinking strategies.', icon: FiTarget },
+  { title: 'Confidential', desc: 'Strictest privacy standards for your data.', icon: FiLock },
+  { title: 'Responsive', desc: 'All inquiries acknowledged within 24 hours.', icon: FiZap },
+  { title: 'Dedicated', desc: 'Vigilant advocacy in and out of court.', icon: FiAward },
 ]
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-choose" className="py-20 lg:py-28 bg-[--color-deep] relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[--color-gold]/15 to-transparent" />
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[--color-gold]/10 to-transparent" />
-        <div className="absolute inset-0 bg-line-pattern opacity-30" />
-        <div className="absolute right-0 bottom-0 w-[600px] h-[600px] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle at bottom right, rgba(249,93,155,0.04), transparent 60%)' }} />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="section-label mx-auto mb-4">Why Choose Us</div>
-          <h2 className="text-[32px] lg:text-[44px] font-display font-black text-[--color-ice] leading-tight">
-            What Sets Us <span className="text-gold-gradient">Apart</span>
+    <section className="py-14 sm:py-16 lg:py-32 bg-[--color-bg] relative overflow-hidden section-coral">
+      <div className="absolute inset-0 bg-vibrant" />
+      <div className="absolute top-[20%] right-[10%] w-80 h-80 rounded-full animate-float pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(251,113,133,0.02), transparent 60%)' }} />
+      <div className="absolute bottom-[10%] left-[5%] w-60 h-60 rounded-full animate-float-delayed pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(45,212,191,0.02), transparent 60%)' }} />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[--color-bg] to-transparent pointer-events-none" />
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center">
+          <span className="section-number" style={{ color: 'var(--color-coral)' }}>WHY CHOOSE US</span>
+          <div className="w-10 h-0.5 rounded-full mx-auto mt-2" style={{ background: 'var(--color-coral)' }} />
+          <h2 className="text-[26px] sm:text-[32px] lg:text-[44px] font-display font-black leading-[1.06] mt-4 mb-2" style={{ color: 'var(--color-text)' }}>
+            Eight Pillars of<span className="text-gradient-coral"> Excellence</span>
           </h2>
-          <p className="text-[--color-steel] mt-3 font-body text-[15px] max-w-lg mx-auto">
-            Our commitment to excellence and client satisfaction drives everything we do.
-          </p>
+          <p className="text-[13px] sm:text-[14px] text-[--color-text-muted] max-w-md mx-auto">The values that define our approach to every case and client relationship.</p>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-12">
           {reasons.map((reason, i) => {
             const Icon = reason.icon
             return (
-              <motion.div
-                key={reason.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: i * 0.05 }}
-                viewport={{ once: true }}
-                className="group relative glass-card rounded-2xl p-5 lg:p-6 card-hover overflow-hidden"
-              >
-                {/* Hover glow */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                  style={{ background: 'radial-gradient(circle at 0% 0%, rgba(249,93,155,0.06), transparent 60%)' }} />
-
-                <div className="icon-badge mb-4">
-                  <Icon className="text-[18px]" />
-                </div>
-
-                <h3 className="text-[14px] font-display font-bold text-[--color-ice] mb-2 group-hover:text-[--color-gold-light] transition-colors duration-300">
-                  {reason.title}
-                </h3>
-                <p className="text-[12px] text-[--color-steel] leading-[1.7]">{reason.desc}</p>
+              <motion.div key={reason.title} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}>
+                <TiltCard tiltAmount={4}>
+                  <div className="glass-card p-5 lg:p-5 text-center cursor-default">
+                    <div className="w-10 h-10 rounded-xl border flex items-center justify-center mx-auto mb-3" style={{ background: 'rgba(251,113,133,0.08)', borderColor: 'rgba(251,113,133,0.12)', color: 'var(--color-coral)' }}>
+                      <Icon className="text-sm" />
+                    </div>
+                    <h3 className="text-[13px] sm:text-[13px] lg:text-[14px] font-alt font-bold mb-1.5" style={{ color: 'var(--color-text)' }}>{reason.title}</h3>
+                    <p className="text-[11px] sm:text-[11px] lg:text-[12px] text-[--color-text-dim] leading-[1.5]">{reason.desc}</p>
+                  </div>
+                </TiltCard>
               </motion.div>
             )
           })}
