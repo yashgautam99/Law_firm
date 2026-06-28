@@ -8,6 +8,7 @@ import {
   FiCheckCircle,
   FiChevronDown,
   FiMapPin,
+  FiCalendar,
 } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
@@ -192,17 +193,25 @@ export default function GetInTouch() {
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
+                    <div>
                     <div className="relative">
                       <input
+                        id="date-input"
                         type="date"
                         value={form.date}
                         onChange={(e) =>
                           setForm((f) => ({ ...f, date: e.target.value }))
                         }
-                        className="input-theme appearance-none cursor-pointer"
+                        className="input-theme cursor-pointer sm:cursor-auto"
                         style={{ colorScheme: "dark" }}
+                        onFocus={(e) => e.target.showPicker?.()}
                       />
+                      {!form.date && (
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[14px] text-[#6b6760] pointer-events-none sm:hidden">
+                          Select Date
+                        </span>
+                      )}
+                      <FiCalendar className="absolute right-3 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-base pointer-events-none sm:hidden" />
                     </div>
                     {errors.date && (
                       <p className="text-[#e74c3c] text-[10px] mt-1">

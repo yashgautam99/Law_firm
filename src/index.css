@@ -342,9 +342,6 @@ body::after {
   }
 
   input[type="date"].input-theme {
-    color: var(--color-text-muted);
-  }
-  input[type="date"].input-theme:focus {
     color: var(--color-text);
   }
 
@@ -695,7 +692,11 @@ body::after {
   input[type="date"].input-theme {
     font-size: 16px;
     min-height: 50px;
-    color: var(--color-text-secondary);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"].input-theme::-webkit-calendar-picker-indicator {
+    display: none;
   }
   .btn-primary {
     padding: 14px 24px;
