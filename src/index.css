@@ -190,6 +190,17 @@ body::after {
     transition: all 0.3s ease;
   }
 
+  .input-theme::placeholder { color: #6b6760; }
+
+  .input-theme option { background: var(--color-bg-card); color: var(--color-text); }
+
+  select.input-theme { color: #6b6760; }
+  select.input-theme option:not(:first-child) { color: var(--color-text); }
+  select.input-theme:focus { color: var(--color-text); }
+
+  input[type="date"].input-theme { color: #6b6760; }
+  input[type="date"].input-theme:focus { color: var(--color-text); }
+
   .input-theme:focus {
     outline: none; border-color: rgba(201,169,110,0.3);
     box-shadow: 0 0 0 4px rgba(201,169,110,0.06);
@@ -342,9 +353,8 @@ body::after {
   @media (max-width: 639px) {
     .section-number { font-size: 9px; }
     .input-theme { font-size: 16px; padding: 14px 16px; min-height: 50px; }
-    .input-theme.pl-9 { padding-left: 36px; }
-    .input-theme.pl-9 option { font-size: 14px; }
     select.input-theme { font-size: 16px; }
+    input[type="date"].input-theme { font-size: 16px; min-height: 50px; }
     .btn-primary { padding: 14px 24px; font-size: 12px; min-height: 48px; }
     .btn-outline { padding: 13px 24px; font-size: 12px; min-height: 48px; }
     .glass-card { border-radius: 16px; }

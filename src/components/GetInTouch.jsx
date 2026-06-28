@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiUser, FiPhone, FiMail, FiCalendar, FiClock, FiMessageSquare, FiArrowRight, FiCheckCircle, FiChevronDown, FiMapPin } from 'react-icons/fi'
-import { FaScaleBalanced } from 'react-icons/fa6'
+import { FiPhone, FiMail, FiClock, FiArrowRight, FiCheckCircle, FiChevronDown, FiMapPin } from 'react-icons/fi'
 import emailjs from '@emailjs/browser'
 
 
@@ -60,18 +59,18 @@ export default function GetInTouch() {
               {step === 'form' ? (
                 <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div><div className="relative"><FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Full Name" className="input-theme pl-9" /></div>{errors.name && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.name}</p>}</div>
-                    <div><div className="relative"><FiPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><input type="text" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Phone" className="input-theme pl-9" /></div>{errors.phone && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.phone}</p>}</div>
+                    <div><input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Full Name" className="input-theme" />{errors.name && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.name}</p>}</div>
+                    <div><input type="text" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Phone" className="input-theme" />{errors.phone && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.phone}</p>}</div>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div><div className="relative"><FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="Email" className="input-theme pl-9" /></div>{errors.email && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.email}</p>}</div>
-                    <div><div className="relative"><FaScaleBalanced className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><select value={form.practice} onChange={e => setForm(f => ({ ...f, practice: e.target.value }))} className="input-theme pl-9 pr-10 appearance-none cursor-pointer"><option value="">Practice Area</option>{practices.map(p => <option key={p} value={p} className="bg-[--color-bg]">{p}</option>)}</select><FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-sm pointer-events-none" /></div>{errors.practice && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.practice}</p>}</div>
+                    <div><input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="Email" className="input-theme" />{errors.email && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.email}</p>}</div>
+                    <div><div className="relative"><select value={form.practice} onChange={e => setForm(f => ({ ...f, practice: e.target.value }))} className="input-theme appearance-none cursor-pointer"><option value="">Practice Area</option>{practices.map(p => <option key={p} value={p} className="bg-[--color-bg]">{p}</option>)}</select><FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-sm pointer-events-none" /></div>{errors.practice && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.practice}</p>}</div>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div><div className="relative"><FiCalendar className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><input type="date" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} className="input-theme pl-9" /></div>{errors.date && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.date}</p>}</div>
-                    <div><div className="relative"><FiClock className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><select value={form.time} onChange={e => setForm(f => ({ ...f, time: e.target.value }))} className="input-theme pl-9 pr-10 appearance-none cursor-pointer"><option value="">Time Slot</option>{timeSlots.map(t => <option key={t} value={t} className="bg-[--color-bg]">{t}</option>)}</select><FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-sm pointer-events-none" /></div>{errors.time && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.time}</p>}</div>
+                    <div><div className="relative"><input type="date" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} className="input-theme" style={{ colorScheme: 'dark' }} /></div>{errors.date && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.date}</p>}</div>
+                    <div><div className="relative"><select value={form.time} onChange={e => setForm(f => ({ ...f, time: e.target.value }))} className="input-theme appearance-none cursor-pointer"><option value="">Time Slot</option>{timeSlots.map(t => <option key={t} value={t} className="bg-[--color-bg]">{t}</option>)}</select><FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-sm pointer-events-none" /></div>{errors.time && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.time}</p>}</div>
                   </div>
-                  <div><div className="relative"><FiMessageSquare className="absolute left-4 top-4 text-[--color-accent] text-sm pointer-events-none" /><textarea rows={3} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Brief case description..." className="input-theme pl-9 resize-none" /></div></div>
+                   <div><textarea rows={3} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Brief case description..." className="input-theme resize-none" /></div>
                   <button type="submit" disabled={sending} className="btn-primary w-full group disabled:opacity-60">{sending ? 'Booking...' : 'Book Consultation'} {!sending && <FiArrowRight className="transition-transform group-hover:translate-x-1" />}</button>
                 </form>
               ) : (
