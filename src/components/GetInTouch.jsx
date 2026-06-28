@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import { FiUser, FiPhone, FiMail, FiCalendar, FiClock, FiMessageSquare, FiArrowRight, FiCheckCircle, FiChevronDown, FiMapPin } from 'react-icons/fi'
 import { FaScaleBalanced } from 'react-icons/fa6'
 import emailjs from '@emailjs/browser'
-import Magnetic from './Magnetic'
 
 
 const practices = ['Criminal Defence & Bail', 'Family & Matrimonial Law', 'Constitutional Remedies', 'Human Rights Protection', 'Civil Matters', 'Legal Opinions & Advice']
@@ -31,12 +30,18 @@ export default function GetInTouch() {
     e.preventDefault()
     if (!validate()) return
     setSending(true)
-    emailjs.send('service_p4c9wm9', 'template_132vzrr', {
-      full_name: form.name, phone: form.phone, email: form.email,
-      practice_area: form.practice, preferred_date: form.date, preferred_time: form.time, message: form.message,
-    }, '4lFNGLUtfOQiT5NNn')
+    emailjs.init('4lFNGLUtfOQiT5NNn')
+    emailjs.send('service_kgtkoe7', 'template_132vzrr', {
+      full_name: form.name,
+      phone: form.phone,
+      email: form.email,
+      practice_area: form.practice,
+      preferred_date: form.date,
+      preferred_time: form.time,
+      message: form.message,
+    })
       .then(() => { setSending(false); setStep('success') })
-      .catch(() => { setSending(false); alert('Failed — email manyog.legal.info@gmail.com') })
+      .catch((err) => { setSending(false); alert(`Failed: ${err.text || 'Email error. Please email manyog.legal.info@gmail.com'}`) })
   }
 
   return (
@@ -67,7 +72,7 @@ export default function GetInTouch() {
                     <div><div className="relative"><FiClock className="absolute left-4 top-1/2 -translate-y-1/2 text-[--color-accent] text-sm pointer-events-none" /><select value={form.time} onChange={e => setForm(f => ({ ...f, time: e.target.value }))} className="input-theme pl-9 pr-10 appearance-none cursor-pointer"><option value="">Time Slot</option>{timeSlots.map(t => <option key={t} value={t} className="bg-[--color-bg]">{t}</option>)}</select><FiChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[--color-text-dim] text-sm pointer-events-none" /></div>{errors.time && <p className="text-[#e74c3c] text-[10px] mt-1">{errors.time}</p>}</div>
                   </div>
                   <div><div className="relative"><FiMessageSquare className="absolute left-4 top-4 text-[--color-accent] text-sm pointer-events-none" /><textarea rows={3} value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Brief case description..." className="input-theme pl-9 resize-none" /></div></div>
-                  <Magnetic strength={0.2}><button type="submit" disabled={sending} className="btn-primary w-full group disabled:opacity-60">{sending ? 'Booking...' : 'Book Consultation'} {!sending && <FiArrowRight className="transition-transform group-hover:translate-x-1" />}</button></Magnetic>
+                  <button type="submit" disabled={sending} className="btn-primary w-full group disabled:opacity-60">{sending ? 'Booking...' : 'Book Consultation'} {!sending && <FiArrowRight className="transition-transform group-hover:translate-x-1" />}</button>
                 </form>
               ) : (
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card p-8 text-center">
